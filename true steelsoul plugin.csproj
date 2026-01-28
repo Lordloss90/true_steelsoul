@@ -36,7 +36,7 @@
 
     <!--#if (game-version == 'latest') -->
     <PackageReference Include="Silksong.GameLibs" Version="*-*" PrivateAssets="all" Condition="!Exists('$(ManagedDir)')" />
-    <PackageReference Include="Silksong.GameLibs" Version="1.2.0-silksongSilksongVersion" PrivateAssets="all" Condition="!Exists('$(ManagedDir)')"/>
+    <PackageReference Include="Silksong.GameLibs" Version="1.2.0-silksongSilksongVersion" PrivateAssets="all" Condition="!Exists('$(ManagedDir)')" />
     <!--#endif  -->
   </ItemGroup>
 
@@ -46,10 +46,7 @@
       with our target framework or would cause conflicts.
       Private="false" prevents these from being copied to build output.
     -->
-    <LocalReferences
-      Include="$(ManagedDir)*.dll"
-      Exclude="$(ManagedDir)Mono*.dll;$(ManagedDir)netstandard.dll;$(ManagedDir)System*.dll;$(ManagedDir)mscorlib.dll"
-    />
+    <LocalReferences Include="$(ManagedDir)*.dll" Exclude="$(ManagedDir)Mono*.dll;$(ManagedDir)netstandard.dll;$(ManagedDir)System*.dll;$(ManagedDir)mscorlib.dll" />
     <Reference Include="@(LocalReferences)" Private="false" />
     <!--
       Publicize these assemblies so we can access their internal members.
@@ -61,7 +58,6 @@
   <ItemGroup>
     <Folder Remove="thunderstore/temp;thunderstore/dist" />
     <None Include="README.md" Pack="True" PackagePath="README.md" />
-    <None Include="thunderstore/icon.png" Pack="True" PackagePath="icon.png" />
   </ItemGroup>
 
   <Target Name="CopyAndPackageMod" AfterTargets="PostBuildEvent">
@@ -74,24 +70,13 @@
     </PropertyGroup>
 
     <!-- Local install -->
-    <Copy
-      SourceFiles="@(Binaries)"
-      DestinationFolder="$(SilksongPluginsFolder)/Lordloss90-$(AssemblyTitle)/%(Binaries.LocalDir)"
-      Condition="'$(SilksongPluginsFolder)' != '' And Exists('$(SilksongPluginsFolder)')"
-    />
+    <Copy SourceFiles="@(Binaries)" DestinationFolder="$(SilksongPluginsFolder)/Lordloss90-$(AssemblyTitle)/%(Binaries.LocalDir)" Condition="'$(SilksongPluginsFolder)' != '' And Exists('$(SilksongPluginsFolder)')" />
 
     <!-- Thunderstore packaging -->
     <RemoveDir Directories="$(ThunderstoreDir)/temp;$(ThunderstoreDir)/dist" />
     <MakeDir Directories="$(ThunderstoreDir)/temp" />
-    <Copy
-      SourceFiles="@(Binaries)"
-      DestinationFolder="$(ThunderstoreDir)/temp/%(Binaries.PackDir)"
-    />
+    <Copy SourceFiles="@(Binaries)" DestinationFolder="$(ThunderstoreDir)/temp/%(Binaries.PackDir)" />
     <Exec Command="dotnet tool restore" />
-    <Exec
-      Command="dotnet tcli build --config-path &quot;$(ThunderstoreDir)/thunderstore.toml&quot; --package-name &quot;$(AssemblyTitle)&quot; --package-version $(Version)"
-      StandardOutputImportance="High"
-      StandardErrorImportance="High"
-    />
+    <Exec Command="dotnet tcli build --config-path &quot;$(ThunderstoreDir)/thunderstore.toml&quot; --package-name &quot;$(AssemblyTitle)&quot; --package-version $(Version)" StandardOutputImportance="High" StandardErrorImportance="High" />
   </Target>
 </Project>

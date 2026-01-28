@@ -5,10 +5,10 @@ schemaVersion = "0.0.1"
 # The name of the team you are publishing as
 namespace = "Lordloss90"
 # max 250 characters
-description = "True steelsoul for true gamers"
+description = "Quitting during battle is not allowed. Rise to the challenge without backing down! The only true Steelsoul experience"
 
 # Replace this with a correct repo URL if the default is not accurate
-websiteUrl = ""
+websiteUrl = "https://github.com/Lordloss90/true_steelsoul"
 containsNsfwContent = false
 
 

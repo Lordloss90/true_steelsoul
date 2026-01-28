@@ -2,14 +2,7 @@ using BepInEx;
 using BepInEx.Logging;
 using GlobalEnums;
 using HarmonyLib;
-using HutongGames.PlayMaker.Actions;
-using SharpDX.Win32;
-using System.Collections;
-using System.Linq;
 using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.UIElements;
-using static System.Net.Mime.MediaTypeNames;
 using Text = UnityEngine.UI.Text;
 
 namespace silksong_plugin;
@@ -26,7 +19,6 @@ public partial class True_Steelsoul : BaseUnityPlugin
 
     private void Awake()
     {
-        // Put your initialization logic here
         Logger.LogInfo($"Plugin {Name} ({Id}) has loaded!");
         logger = Logger;
         Harmony.CreateAndPatchAll(typeof(True_Steelsoul), null);
@@ -40,7 +32,7 @@ public partial class True_Steelsoul : BaseUnityPlugin
 
         if (HeroController.instance.playerData.permadeathMode == PermadeathModes.On)
         {
-            return isPauseOrQuitAllowed();
+            return IsPauseOrQuitAllowed();
         }
         return true;
     }
@@ -52,7 +44,7 @@ public partial class True_Steelsoul : BaseUnityPlugin
         if (HeroController.instance.playerData.permadeathMode == PermadeathModes.On)
         {
             Text text = UIManager.instance.UICanvas.transform.Find("NewPauseMenuScreen/Container/Controls/ExitButton/Menu Button Text").GetComponent<Text>();
-            if (isPauseOrQuitAllowed())
+            if (IsPauseOrQuitAllowed())
             {
                 text.CrossFadeColor(new Color(1f, 1f, 1f, 1f), 0, true, true);
             }
@@ -71,7 +63,7 @@ public partial class True_Steelsoul : BaseUnityPlugin
         battleTimer = Time.time;
     }
 
-    private static bool isPauseOrQuitAllowed()
+    private static bool IsPauseOrQuitAllowed()
     {
         bool allowed = true;
 
@@ -91,15 +83,15 @@ public partial class True_Steelsoul : BaseUnityPlugin
 
         if (HeroController.instance.playerData.permadeathMode == PermadeathModes.On)
         {
-            if (!isPauseOrQuitAllowed())
-                killCurrentSaveFile();
+            if (!IsPauseOrQuitAllowed())
+                KillCurrentSaveFile();
         }
         
         return true;
     }
 
 
-    private static void killCurrentSaveFile()
+    private static void KillCurrentSaveFile()
     {
         HeroController.instance.playerData.permadeathMode = PermadeathModes.Dead;
         GameManager gm = GameManager.instance;
